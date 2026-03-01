@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vathma Weerakoon </title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&family=Poppins&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at center, #000 0%, #111 100%);
+      color: white;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      position: relative;
+    }
+    h1, h2, h3, .section-title {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    /* Cursor glow */
+    .cursor {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #0ff;
+      border-radius: 50%;
+      position: fixed;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.1s ease;
+    }
+
+    .doors-container {
+      height: 100vh;
+      display: flex;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .door {
+      flex: 1;
+      background: linear-gradient(to bottom, #0ff, #002244);
+      transition: transform 1.5s ease-in-out;
+      z-index: 2;
+      position: relative;
+    }
+
+    .left-door { border-right: 2px solid cyan; }
+    .right-door { border-left: 2px solid cyan; }
+
+    .intro-text {
+      position: absolute;
+      width: 100%;
+      top: 40%;
+      text-align: center;
+      z-index: 3;
+      color: cyan;
+      font-size: 1.8rem;
+      transition: opacity 0.8s ease;
+    }
+
+    .intro-text.hidden { opacity: 0; }
+
+    .profile-photo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      max-height: 60vh;
+      z-index: 1;
+      border-radius: 15px;
+      box-shadow: 0 0 30px #0ff;
+      opacity: 0.95;
+    }
+
+    .about-section, .content-section {
+      padding: 80px 20px;
+      background-color: #060e1f;
+      border-top: 1px solid #0ff3;
+    }
+
+    .glass-panel {
+      background: rgba(0, 255, 255, 0.1);
+      border: 1px solid cyan;
+      padding: 30px;
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+      max-width: 600px;
+      margin: auto;
+      text-align: center;
+      box-shadow: 0 0 20px cyan;
+    }
+
+    .socials a {
+      margin: 0 10px;
+      color: #0ff;
+      text-decoration: none;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      padding: 20px 0;
+    }
+
+    .project-card {
+      background: rgba(0,255,255,0.05);
+      border: 1px solid cyan;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 0 10px #0ff4;
+      transition: transform 0.3s ease;
+    }
+
+    .project-card > img {
+      width: 100%;
+      height: 390px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin: 10px 0;
+    }
+
+
+    .project-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #0ff;
+    }
+
+    .project-card video,
+    .project-card img {
+      width: 100%;
+      border-radius: 10px;
+      margin: 10px 0;
+    }
+
+    .skills-container { max-width: 600px; margin: auto; }
+    .skill { margin: 15px 0; }
+    .skill label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+  color: inherit; /* Inherit from theme */
+}
+
+body[data-theme='dark'] .skill label {
+  color: #fff;
+}
+
+body[data-theme='light'] .skill label {
+  color: #111;
+}
+
+    .bar { height: 20px; border-radius: 10px; overflow: hidden; border: 1px solid; }
+    .tech { background: #0ff2; border-color: #0ff; }
+    .soft { background: #ff00ff22; border-color: #f0f; }
+    .tech .fill { background: linear-gradient(to right, #0ff, #09f); }
+    .soft .fill { background: linear-gradient(to right, #f0f, #ff69b4); }
+    .fill { height: 100%; width: 0; animation: fillBar 1.2s forwards; border-radius: 10px; }
+
+    @keyframes fillBar {
+      from { width: 0; }
+    }
+
+    .soft-skills {
+  list-style: none;
+  padding: 0;
+  max-width: 600px;
+  margin: auto;
+  font-size: 1.1rem;
+}
+
+.soft-skills li {
+  margin: 10px 0;
+  color: #ff9ff3;
+  font-weight: 500;
+  position: relative;
+  padding-left: 30px;
+  color: var(--soft-skill-color);
+}
+
+body[data-theme='dark'] .soft-skills li {
+  color: #ff9ff3;
+}
+
+body[data-theme='light'] .soft-skills li {
+  color: #a700d3;
+}
+
+body[data-theme='light'] .soft-skills li::before {
+  background: #0ff;
+  box-shadow: 0 0 5px #0ff;
+}
+
+.soft-skills li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  background: #0ff;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #0ff;
+  animation: pulseBullet 1.5s infinite;
+}
+
+@keyframes pulseBullet {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 8px #0ff;
+  }
+  50% {
+    transform: scale(1.3);
+    box-shadow: 0 0 15px #0ff, 0 0 30px #0ff;
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 8px #0ff;
+  }
+}
+
+
+    
+    .contact-form {
+  max-width: 500px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+    }
+
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px;
+  border: 1px solid #0ff;
+  background: rgba(0, 255, 255, 0.05);
+  /*color: #fff;*/
+  font-size: 1rem;
+  border-radius: 8px;
+  outline: none;
+  color: var(--contact-form-color);
+}
+
+body[data-theme='dark'] .contact-form li {
+  color: #ff9ff3;
+}
+
+body[data-theme='light'] .contact-form li {
+  color: #a700d3;
+
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #fff;
+}
+
+.contact-form button {
+  padding: 12px;
+  background: #0ff;
+  color: #000;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.contact-form button:hover {
+  background: #09f;
+}
+
+details {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px 15px;
+  border: 1px solid #0ff4;
+  border-radius: 8px;
+  margin-top: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+summary {
+  font-weight: bold;
+  color: #0ff;
+  font-size: 1rem;
+  outline: none;
+}
+
+.site-footer {
+  background: #000;
+  text-align: center;
+  padding: 20px;
+  color: #0ff;
+  font-size: 0.9rem;
+  border-top: 1px solid #0ff3;
+}
+
+
+    #particles-js {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      top: 0;
+      left: 0;
+    }
+
+    .theme-toggle {
+      position: fixed;
+      top: 15px;
+      right: 20px;
+      background: #0ff;
+      color: #000;
+      padding: 8px 15px;
+      font-weight: bold;
+      border-radius: 20px;
+      cursor: pointer;
+      z-index: 10000;
+      transition: background 0.3s;
+    }
+
+    .theme-toggle:hover {
+      background: #09f;
+      color: white;
+    }
+
+    .light-mode {
+      background: radial-gradient(circle at center, #f0f0f0 0%, #dcdcdc 100%) !important;
+      color: #000 !important;
+    }
+
+    .light-mode .site-footer,
+    .light-mode .contact-form,
+    .light-mode .content-section,
+    .light-mode .glass-panel {
+      background: rgba(255,255,255,0.9) !important;
+      color: #000 !important;
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<div class="doors-container">
+  <img src="vathma.jpg" alt="Vathma Weerakoon" class="profile-photo" />
+  <div class="door left-door"></div>
+  <div class="door right-door"></div>
+  <div class="intro-text" id="introText">
+    <h1>Welcome to Vathma's World</h1>
+    <p>Scroll to Enter</p>
+  </div>
+</div>
+
+<section class="about-section" data-aos="fade-up">
+  <div class="glass-panel">
+    <h2>Vathma Mihisarani Weerakoon</h2>
+    <p><strong>DOB:</strong> 10th September 1997</p>
+    <p><strong>Address:</strong> 34/2/A/3, Temple Road, Hadigama, Piliyandala</p>
+    <p><strong>Phone:</strong> 0756365363</p>
+    <p><strong>Email:</strong> wathmamihisarani@gmail.com</p>
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/vathma-weerakoon-85a329128" target="_blank">LinkedIn</a>
+      <a href="https://x.com/VathmaW" target="_blank">Twitter</a>
+      <a href="https://www.facebook.com/vathma.mihisarani.1690" target="_blank">Facebook</a>
+    </div>
+  </div>
+</section>
+
+<section class="content-section" data-aos="fade-up">
+  <h2>💼 Experience</h2>
+  <ul >
+  <li>Research Assistant – University of Kelaniya (2023 - Present) </li>
+  Empowering University Staff with Web & Data Skills Project <br><br>
+  <li>Engineering Trainee – Hutch Lanka (2021)</li>
+  Worked in Networking Division
+
+  </ul>
+</section>
+
+<section class="content-section" data-aos="fade-up">
+  <h2>🚀 Projects</h2>
+  <div class="project-grid">
+    <div class="project-card">
+      <h3>Tuition Management System</h3>
+      <img src="LoginTuition.png" alt="Tuition Management System">
+      <a href="https://drive.google.com/drive/folders/1uaysVNKbChfeG8MlLOKRnZFwI3u9TFi6?usp=drive_link" target="_blank">See More</a>
+    </div>
+    <div class="project-card">
+      <h3>E-Waste Management System</h3>
+      <img src="UserDashboardEWaste.png" alt="E-Waste Project" sizes="height:120%">
+      <a href="https://drive.google.com/drive/folders/1ehZmOZIJCAe7LUOXQ3a2AwageERXpII0?usp=drive_link" target="_blank">See More</a>
+    </div>
+  </div>
+  <div class="project-grid">
+    <div class="project-card">
+        <h3>Classroom Booking System</h3>
+        <img src="classromm booking.png" alt="classromm booking System" style="height: 350px;">
+        <a href="https://docs.google.com/document/d/1UyAfFD7_ovap4mOkwp1c8sMu4kZ3Ilxk/edit?usp=drive_link&ouid=108919028860674092183&rtpof=true&sd=true" target="_blank">User Manual</a>
+    </div>
+    <div class="project-card">
+        <h3>Low-cost Solar Dryer for Wood Planks</h3>
+        <video controls src="dryer.mp4"></video>
+        <a href="https://graduate.sjp.ac.lk/icma/wp-content/uploads/2022/12/Proceedings-iCMA-2022-with-cover.pdf" target="_blank">ICMA 2022 Proceedings-Page 19</a>
+      </div>
+  </div>
+</section>
+
+<section class="content-section" data-aos="fade-up">
+  <h2>🎓 Education</h2>
+  <p>Master of Information Technology – University of Kelaniya (2023–2025)</p>
+  <p>Bachelor of Engineering Technology – University of Ruhuna (2018–2022)</p>
+  <p>Advanced Certificate in Korean Language – University of Ruhuna (2021–2022)</p>
+  <p>Advanced Certificate in English for Business and Professional Communication – Open University, Sri Lanka (2017–2018)</p>
+  <p>Spoken English – British Council Colombo (2017)</p>
+
+  <details>
+    <summary>📘 G.C.E Advanced Level Results</summary>
+    <p><b>Stream:</b> Technology</p>
+    <p><b>Results:</b></p>
+    <p>Engineering Technology : C</p>
+    <p>Science for Technology : B</p>
+    <p>Information & Communication Technology : C</p>
+    <p>General English : A</p>
+    <p><b>Z-score:</b> 1.6671</p>
+    <p><b>Year:</b> 2016</p>
+  </details>
+
+  <details>
+    <summary>📗 G.C.E Ordinary Level Results</summary>
+    <p>8 'A' passes</p>
+    <p>1 'B' pass</p>
+    <p><b>Year:</b> 2013</p>
+  </details>
+</section>
+
+
+
+<section class="content-section" data-aos="fade-up">
+  <h2>🛠️ Technical Skills</h2>
+  <div class="skills-container">
+    <div class="skill"><label>C / C++ / Python</label><div class="bar tech"><div class="fill" style="width: 90%"></div></div></div>
+    <div class="skill"><label>HTML / WordPress / Google Sites</label><div class="bar tech"><div class="fill" style="width: 90%"></div></div></div>
+    <div class="skill"><label>Windows / Ubuntu</label><div class="bar tech"><div class="fill" style="width: 100%"></div></div></div>
+    <div class="skill"><label>JavaScript / Vue.js / Apps Script / MySQL</label><div class="bar tech"><div class="fill" style="width: 80%"></div></div></div>
+    <div class="skill"><label>AutoCAD / SolidWorks</label><div class="bar tech"><div class="fill" style="width: 90%"></div></div></div>
+    <div class="skill"><label>Arduino / hardware and network</label><div class="bar tech"><div class="fill" style="width: 90%"></div></div></div>
+    <div class="skill"><label>Fluid SIM / CAS maxima / QtGrace / Logisim / Multisim / SPSS / MATLAB</label><div class="bar tech"><div class="fill" style="width: 90%"></div></div></div>
+    <div class="skill"><label>COMSOL Multiphysics / Vivado / Pneumatic</label><div class="bar tech"><div class="fill" style="width: 80%"></div></div></div>
+  </div>
+</section>
+
+<section class="content-section" data-aos="fade-up">
+  <h2>🤝 Non-Technical Skills</h2>
+  <ul class="soft-skills">
+    <li>Leadership</li>
+    <li>Quick Learning & Adaptability</li>
+    <li>Creative Ideas</li>
+    <li>Presentation Skills</li>
+    <li>Critical Thinking</li>
+    <li>Dedicated Team Player</li>
+  </ul>
+</section>
+
+<section class="content-section" data-aos="fade-up">
+  <h2>🙌 Volunteer Work</h2>
+  <ul class="soft-skills">
+    <li>AIESEC in Ruhuna – Member (2019 - 2021)</li>
+    Involved in the projects which conducted by AIESEC
+  </ul>
+</section>
+
+<section class="content-section" data-aos="fade-up">
+  <h2>🎤 Extra Curricular Activities</h2>
+  <ul class="soft-skills">
+    <li>Former Member – Gavel Club, University of Ruhuna</li>
+    <li>Former Member – SEDS Ruhuna</li>
+  </ul>
+</section>
+
+<section class="content-section" data-aos="fade-up">
+  <h2>💡 Interests</h2>
+  <ul class="soft-skills">
+    <li>Creative Tech Design</li>
+    <li>Robotics & Automation</li>
+    <li>Aesthetic UI/UX Design</li>
+    <li>Minimalist & Futuristic Aesthetics</li>
+    <li>Content Creation (YouTube: <a href="https://www.youtube.com/@edwithfun" target="_blank" >EdWithFun</a>)</li>
+    <li>Korean Culture</li>
+    <li>Innovation & Emerging Technologies</li>
+  </ul>
+</section>
+
+<section class="content-section" data-aos="fade-up">
+  <h2>📬 Contact Me</h2>
+  <form class="contact-form" onsubmit="return prepareEmail(event)">
+  <input type="text" id="name" placeholder="Your Name" required />
+  <input type="email" id="email" placeholder="Your Email" required />
+  <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+  <button type="submit">Send Message</button>
+</form>
+
+<script>
+function prepareEmail(event) {
+  event.preventDefault(); // stop normal form submission
+
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  let message = document.getElementById("message").value;
+
+  let subject = "New Message from Portfolio Website";
+
+  let body = 
+`Hello Vathma,
+
+You have a new message from your portfolio website:
+
+Name: ${name}
+Email: ${email}
+Message:
+${message}
+
+---------------------------------
+End of message.`;
+
+  // encode for mailto
+  let mailtoLink = "mailto:wathmamihisarani@gmail.com"
+                 + "?subject=" + encodeURIComponent(subject)
+                 + "&body=" + encodeURIComponent(body);
+
+  window.location.href = mailtoLink;
+}
+
+</script>
+
+</section>
+
+<footer class="site-footer">
+  <p>© 2025 Vathma. All rights reserved.</p>
+</footer>
+
+<!-- JS Libraries -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+  duration: 1000,
+  offset: 100,
+  once: false //  make it repeat
+});
+
+
+  const cursor = document.getElementById("cursor");
+  document.addEventListener("mousemove", (e) => {
+    cursor.style.left = e.clientX + "px";
+    cursor.style.top = e.clientY + "px";
+  });
+
+  window.addEventListener("scroll", () => {
+    const scrollY = window.scrollY;
+    const leftDoor = document.querySelector(".left-door");
+    const rightDoor = document.querySelector(".right-door");
+    const introText = document.getElementById("introText");
+
+    if (scrollY > 20) {
+      leftDoor.style.transform = "translateX(-100%)";
+      rightDoor.style.transform = "translateX(100%)";
+      introText.classList.add("hidden");
+    } else {
+      leftDoor.style.transform = "translateX(0)";
+      rightDoor.style.transform = "translateX(0)";
+      introText.classList.remove("hidden");
+    }
+  });
+</script>
+<div id="particles-js"></div>
+<div class="theme-toggle" onclick="toggleTheme()">Toggle Theme</div>
+<script>
+  particlesJS("particles-js", {
+    particles: {
+      number: { value: 80 },
+      color: { value: "#0ff" },
+      shape: { type: "circle" },
+      opacity: { value: 0.5 },
+      size: { value: 3 },
+      line_linked: {
+        enable: true,
+        distance: 150,
+        color: "#0ff",
+        opacity: 0.4,
+        width: 1
+      },
+      move: { enable: true, speed: 2 }
+    },
+    interactivity: {
+      detect_on: "canvas",
+      events: {
+        onhover: { enable: true, mode: "grab" },
+        onclick: { enable: true, mode: "push" }
+      },
+      modes: {
+        grab: { distance: 140, line_linked: { opacity: 0.7 } },
+        push: { particles_nb: 4 }
+      }
+    },
+    retina_detect: true
+  });
+
+  function toggleTheme() {
+    document.body.classList.toggle('light-mode');
+  }
+</script>
+</body>
+</html>
+
+
